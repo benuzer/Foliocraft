@@ -1,0 +1,321 @@
+:root {
+  --primary: #4f46e5;
+  --primary-hover: #4338ca;
+  --secondary: #64748b;
+  --accent: #8b5cf6;
+  --background: #f8fafc;
+  --surface: #ffffff;
+  --text-main: #0f172a;
+  --text-muted: #64748b;
+  --border: #e2e8f0;
+  --danger: #ef4444;
+  --radius: 12px;
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background-color: var(--background);
+  color: var(--text-main);
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  font-family: inherit;
+}
+
+/* Layout Container */
+.app-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 40px;
+  padding: 20px 0;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: -0.025em;
+}
+
+/* Controls Area */
+.controls-card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 2rem;
+  box-shadow: var(--shadow-md);
+  margin-bottom: 2rem;
+  transition: transform 0.2s;
+}
+
+.drop-zone {
+  border: 2px dashed var(--primary);
+  border-radius: var(--radius);
+  padding: 3rem 1rem;
+  text-align: center;
+  cursor: pointer;
+  background-color: rgba(79, 70, 229, 0.02);
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+@media (hover: hover) {
+  .drop-zone:hover {
+    background-color: rgba(79, 70, 229, 0.05);
+    transform: scale(1.01);
+  }
+}
+
+.drop-zone:active {
+  background-color: rgba(79, 70, 229, 0.08);
+  transform: scale(0.98);
+}
+
+.drop-zone p {
+  color: var(--text-muted);
+  font-weight: 500;
+  margin: 0;
+}
+
+.icon-upload {
+  width: 48px;
+  height: 48px;
+  color: var(--primary);
+  opacity: 0.8;
+}
+
+/* Toolbar */
+.toolbar {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: none;
+  gap: 0.5rem;
+}
+
+.btn-primary {
+  background-color: var(--primary);
+  color: white;
+  box-shadow: var(--shadow-sm);
+}
+
+@media (hover: hover) {
+  .btn-primary:hover {
+    background-color: var(--primary-hover);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
+  }
+
+  .btn-secondary:hover {
+    background-color: var(--background);
+  }
+}
+
+.btn:active {
+  transform: translateY(1px);
+  opacity: 0.9;
+}
+
+/* Select */
+.select-wrapper {
+  position: relative;
+  min-width: 200px;
+}
+
+select {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background-color: white;
+  font-size: 0.95rem;
+  color: var(--text-main);
+  cursor: pointer;
+  outline: none;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2364748b' stroke-width='2'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  background-size: 1em;
+}
+
+select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.1);
+}
+
+/* Preview Area */
+.preview-area {
+  margin-top: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  padding-bottom: 4rem;
+}
+
+/* A4 Page */
+.page {
+  width: 210mm;
+  height: 297mm;
+  background: white;
+  padding: 10mm;
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  position: relative;
+  /* To simulate print scale on screen */
+  transform-origin: top center;
+}
+
+@media screen and (max-width: 850px) {
+  .page {
+    transform: scale(0.5);
+    margin-bottom: -140mm;
+    /* Compensate for scale shrinkage gap */
+  }
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 0;
+  }
+
+  body,
+  html,
+  #root,
+  .app-container {
+    background: white;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+  }
+
+  .app-container {
+    display: block;
+    /* Reset flex */
+  }
+
+  /* Hide unnecessary elements */
+  .controls-card,
+  header,
+  .toolbar,
+  .drop-zone {
+    display: none !important;
+  }
+
+  /* Ensure Preview Area is visible */
+  .preview-area {
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100%;
+  }
+
+  /* Page styling for print */
+  .page {
+    box-shadow: none !important;
+    border: none !important;
+    margin: 0 !important;
+    page-break-after: always;
+    break-after: page;
+    width: 210mm !important;
+    height: 297mm !important;
+    padding: 10mm !important;
+    transform: none !important;
+    /* Critical fix */
+    overflow: hidden;
+    position: relative !important;
+    left: auto !important;
+    top: auto !important;
+  }
+
+  /* Reset grid layouts for print if needed */
+  .img-container {
+    page-break-inside: avoid;
+  }
+}
+
+/* Image Item */
+.img-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px;
+  position: relative;
+}
+
+.img-content {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 4px;
+}
+
+/* Grid Systems */
+.layout-1 .img-container {
+  width: 100%;
+  height: 100%;
+}
+
+.layout-2 .img-container {
+  width: 100%;
+  height: 50%;
+}
+
+.layout-4 .img-container {
+  width: 50%;
+  height: 50%;
+}
+
+.layout-6 .img-container {
+  width: 50%;
+  height: 33.33%;
+}
