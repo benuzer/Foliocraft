@@ -1,4 +1,4 @@
-# 📄 FolioCraft - Smart PDF Creator
+# 📄 FolioCraft - Smart PDF Creator.
 
 ![License](https://img.shields.io/badge/license-MIT-blue.svg) ![React](https://img.shields.io/badge/React-18.2-61DAFB.svg?style=flat&logo=react) ![Vite](https://img.shields.io/badge/Vite-4.4-646CFF.svg?style=flat&logo=vite) ![PWA](https://img.shields.io/badge/PWA-Ready-5A0FC8.svg)
 
