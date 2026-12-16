@@ -1,29 +1,25 @@
 import { describe, it, expect } from 'vitest';
+import { getLayoutGrid, getPageCount, paginateImages } from '../utils/pagination';
 
-// Logic to be tested (same as in PreviewRenderer but extracted for pure logic testing)
-function paginate(totalImages, layout) {
-    const pages = Math.ceil(totalImages / layout);
-    return pages;
-}
-
-describe('Pagination Logic', () => {
-    it('calculates correct pages for Layout 1', () => {
-        expect(paginate(5, 1)).toBe(5);
+describe('Pagination Utilities', () => {
+    it('calculates correct page counts for all layouts', () => {
+        expect(getPageCount(5, 1)).toBe(5);
+        expect(getPageCount(5, 2)).toBe(3);
+        expect(getPageCount(10, 4)).toBe(3);
+        expect(getPageCount(7, 6)).toBe(2);
+        expect(getPageCount(0, 4)).toBe(0);
     });
 
-    it('calculates correct pages for Layout 2', () => {
-        expect(paginate(5, 2)).toBe(3); // 2+2+1
+    it('splits image arrays into pages accurately', () => {
+        const imgs = ['a', 'b', 'c', 'd', 'e'];
+        expect(paginateImages(imgs, 2)).toEqual([['a', 'b'], ['c', 'd'], ['e']]);
+        expect(paginateImages([], 2)).toEqual([]);
     });
 
-    it('calculates correct pages for Layout 4', () => {
-        expect(paginate(10, 4)).toBe(3); // 4+4+2
-    });
-
-    it('calculates correct pages for Layout 6', () => {
-        expect(paginate(7, 6)).toBe(2); // 6+1
-    });
-
-    it('handles zero images', () => {
-        expect(paginate(0, 4)).toBe(0);
+    it('returns expected grid dimensions per layout', () => {
+        expect(getLayoutGrid(1)).toEqual({ cols: 1, rows: 1 });
+        expect(getLayoutGrid(2)).toEqual({ cols: 1, rows: 2 });
+        expect(getLayoutGrid(4)).toEqual({ cols: 2, rows: 2 });
+        expect(getLayoutGrid(6)).toEqual({ cols: 2, rows: 3 });
     });
 });

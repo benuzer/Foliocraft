@@ -1,24 +1,32 @@
 import React from 'react';
-import { BookOpen, FileText } from 'lucide-react';
+import { FileText, Globe } from 'lucide-react';
+import { useLanguage } from '../i18n/LanguageContext';
 
 export default function Header() {
+    const { language, toggleLanguage, t } = useLanguage();
+
     return (
-        <header>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                <div style={{
-                    background: 'linear-gradient(135deg, var(--primary), var(--accent))',
-                    padding: '10px',
-                    borderRadius: '12px',
-                    display: 'flex',
-                    color: 'white'
-                }}>
-                    <FileText size={24} />
+        <header className="app-header">
+            <div className="brand-group">
+                <div className="brand-badge">
+                    <FileText size={22} />
                 </div>
-                <div className="logo">FolioCraft</div>
+                <div>
+                    <div className="logo">{t('appName')}</div>
+                    <div className="tagline">{t('tagline')}</div>
+                </div>
             </div>
-            <div style={{ fontSize: '0.9rem', color: 'var(--text-muted)' }}>
-                Smart PDF Builder
-            </div>
+
+            <button
+                type="button"
+                className="lang-toggle"
+                onClick={toggleLanguage}
+                aria-label={t('switchLanguage')}
+                title={t('switchLanguage')}
+            >
+                <Globe size={16} />
+                <span>{language.toUpperCase()}</span>
+            </button>
         </header>
     );
 }

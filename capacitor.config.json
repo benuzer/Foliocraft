@@ -1,5 +1,33 @@
 {
-  "appId": "com.foliocraft.app",
-  "appName": "Foliocraft",
-  "webDir": "dist"
+  "appId": "com.benuzer.foliocraft",
+  "appName": "FolioCraft",
+  "webDir": "dist",
+  "backgroundColor": "#f8fafc",
+  "android": {
+    "allowMixedContent": false,
+    "webContentsDebuggingEnabled": false,
+    "backgroundColor": "#f8fafc"
+  },
+  "ios": {
+    "contentInset": "never",
+    "webContentsDebuggingEnabled": false,
+    "backgroundColor": "#f8fafc"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 1500,
+      "launchAutoHide": true,
+      "backgroundColor": "#4f46e5",
+      "androidSplashResourceName": "splash",
+      "androidScaleType": "CENTER_CROP",
+      "showSpinner": false,
+      "splashFullScreen": true,
+      "splashImmersive": false
+    },
+    "StatusBar": {
+      "overlaysWebView": false,
+      "style": "DARK",
+      "backgroundColor": "#4f46e5"
+    }
+  }
 }

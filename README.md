@@ -1,93 +1,115 @@
-# 📄 FolioCraft - Smart PDF Creator.
+# FolioCraft — Offline Photo to A4 PDF Builder
 
-![License](https://img.shields.io/badge/license-MIT-blue.svg) ![React](https://img.shields.io/badge/React-18.2-61DAFB.svg?style=flat&logo=react) ![Vite](https://img.shields.io/badge/Vite-4.4-646CFF.svg?style=flat&logo=vite) ![PWA](https://img.shields.io/badge/PWA-Ready-5A0FC8.svg)
+![React](https://img.shields.io/badge/React-18.2-61DAFB?logo=react&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-4.5-646CFF?logo=vite&logoColor=white)
+![Capacitor](https://img.shields.io/badge/Capacitor-8.7-119EFF?logo=capacitor&logoColor=white)
+![Android](https://img.shields.io/badge/Android-Play_Store_Ready-3DDC84?logo=android&logoColor=white)
+![iOS](https://img.shields.io/badge/iOS-SwiftPM_Ready-000000?logo=apple&logoColor=white)
 
-**FolioCraft**, resimlerinizi saniyeler içinde profesyonel ve düzenli PDF belgelerine dönüştüren modern, web tabanlı ve mobil uyumlu bir uygulamadır.
+**FolioCraft** (`com.benuzer.foliocraft`) is a fast, 100% offline, privacy-first mobile and web application that arranges photos into clean, print-ready A4 PDF documents directly on your device.
 
----
-
-## 🚀 Özellikler (Features)
-
-- **🖼️ Sürükle & Bırak (Drag & Drop):** Resimlerinizi kolayca yükleyin.
-- **✨ Akıllı Düzenler (Smart Layouts):**
-  - Tam Sayfa (Full Page)
-  - Yarım Sayfa (2 Grid - Ödevler için ideal)
-  - Çeyrek Sayfa (4 Grid)
-  - Kompakt (6 Grid)
-- **📱 Mobil Uyumlu (Mobile First):** Telefondan, tabletten ve bilgisayardan tam erişim. PWA desteği ile ana ekrana eklenebilir.
-- **🖨️ Native PDF Çıktısı:** Tarayıcının kendi yazdırma motorunu kullanarak en yüksek kalitede, filigransız çıktı.
-- **⚡ Şimşek Hızı:** React ve Vite altyapısı sayesinde anlık render.
-- **🛡️ Gizlilik Odaklı:** Tüm işlemler tarayıcınızda (Client-Side) gerçekleşir. Resimleriniz sunucuya yüklenmez.
+- **Privacy Policy:** https://benuzer.github.io/Foliocraft/privacy-policy.html
+- **Support & FAQ:** https://benuzer.github.io/Foliocraft/support.html
 
 ---
 
-## 🛠️ Kurulum ve Çalıştırma (Installation)
+## Features
 
-### Gereksinimler
-- Node.js (v16 veya üzeri)
-
-### Adımlar
-
-1. **Projeyi Klonlayın:**
-   ```bash
-   git clone https://github.com/KULLANICI_ADINIZ/FolioCraft.git
-   cd FolioCraft
-   ```
-
-2. **Bağımlılıkları Yükleyin:**
-   ```bash
-   npm install
-   ```
-
-3. **Uygulamayı Başlatın:**
-   ```bash
-   npm run dev
-   ```
-   
-4. **Tarayıcıda Açın:**
-   `http://localhost:5173` adresine gidin.
+- **100% On-Device A4 PDF Engine (`jsPDF`):** Generates real, standard multi-page A4 PDF documents directly on-device with automatic pagination, aspect-ratio-preserving image containment, white-background transparency normalization, and page numbering — zero cloud uploads or `window.print()` hacks.
+- **Flexible Grid Layouts:** Arrange **1 (Full)**, **2 (Half)**, **4 (Quarter)**, or **6 (Compact)** images per A4 page with live preview and per-image removal.
+- **Native Mobile Save & Share:** Powered by `@capacitor/filesystem` and `@capacitor/share` for seamless saving to Files/Downloads or sharing via native iOS & Android share sheets.
+- **Mobile-First UX:** Full safe-area support (`viewport-fit=cover` + `env(safe-area-inset-*)`), native `@capacitor/status-bar` & `@capacitor/splash-screen` integration, and an accessible custom confirmation modal.
+- **Automatic Localization (`en-US` Default + `tr-TR`):** Automatically detects device language (defaulting to English) with one-tap language switching persisted locally.
+- **Zero Data Collection:** No accounts, no ads, no analytics, and no external network requests.
 
 ---
 
-## 📱 Android / Play Store
+## Tech Stack
 
-Bu proje **Capacitor** ile mobil uygulama (APK/AAB) haline getirilmiştir.
+| Layer | Technology |
+| --- | --- |
+| Frontend | React 18, Vite 4, Lucide Icons |
+| PDF Engine | `jsPDF` (on-device A4 layout & canvas normalization) |
+| Native Runtime | Capacitor 8 (`@capacitor/android`, `@capacitor/ios` via SwiftPM) |
+| Native Plugins | `@capacitor/filesystem`, `@capacitor/share`, `@capacitor/status-bar`, `@capacitor/splash-screen` |
+| Brand Assets | `@capacitor/assets` (Android adaptive icons, opaque App Store icon, light/dark splash, PWA icons) |
+| Testing | Vitest, React Testing Library, jsdom |
+| CI/CD | GitHub Actions (`android-build.yml` on Ubuntu + Java 21, `ios-build.yml` on macOS + SwiftPM) |
 
-Build almak için:
+---
+
+## Project Structure
+
+```text
+Foliocraft/
+├── .github/workflows/
+│   ├── android-build.yml      # Automated test, web build & Android AAB build (Java 21)
+│   └── ios-build.yml          # Automated test, SwiftPM Xcode build, signed IPA & TestFlight
+├── android/                   # Capacitor Android project (R8/ProGuard + release signing config)
+├── ios/                       # Capacitor iOS Xcode project (Swift Package Manager, no CocoaPods)
+├── assets/                    # Source 1024x1024 icons, adaptive layers & 2732x2732 splash screens
+├── docs/                      # GitHub Pages (Privacy Policy, Support) & Store Release docs
+│   ├── index.html
+│   ├── privacy-policy.html
+│   ├── support.html
+│   ├── STORE_LISTING.md       # Global en-US ASO copy, Data Safety, App Privacy & Review Notes
+│   └── RELEASE_GUIDE.md       # End-to-end Google Play & Apple App Store release guide
+├── public/                    # PWA manifest & web icons (favicon.ico, logo192, logo512)
+└── src/
+    ├── components/            # Header, UploadZone, Controls, PreviewRenderer, ConfirmModal
+    ├── i18n/                  # Automatic EN/TR language detection & LanguageContext
+    ├── services/              # Native Capacitor export & shell initialization
+    ├── utils/                 # Pagination & jsPDF A4 document engine
+    └── test/                  # Unit & component tests (Vitest)
+```
+
+---
+
+## Local Development
+
+### Prerequisites
+- **Node.js** 20+
+- **Android Builds:** JDK 21 (e.g., Android Studio JBR) & Android SDK (API 36)
+- **iOS Builds:** macOS with Xcode 16+ (or use the included GitHub Actions `macos-latest` workflow)
+
+### Commands
+
 ```bash
+# Install dependencies
+npm install
+
+# Start development server
+npm run dev
+
+# Run unit & component tests (single run)
+npm test -- --run
+
+# Build production web bundle
 npm run build
+
+# Sync web assets and plugins to Android & iOS
 npx cap sync
-npx cap open android
 ```
-Ardından Android Studio üzerinden imzalı APK oluşturabilirsiniz.
 
----
-
-## 🧪 Testler
-
-Proje **Vitest** ile test edilmiştir. Testleri çalıştırmak için:
+### Android Release AAB Build
 
 ```bash
-npm test
+# After configuring android/keystore.properties (see android/keystore.properties.example)
+npm run build
+npx cap sync android
+cd android
+./gradlew bundleRelease --no-daemon
 ```
 
----
-
-## 🏗️ Teknoloji Yığını (Tech Stack)
-
-- **Frontend:** React.js
-- **Build Tool:** Vite
-- **Language:** JavaScript (ES6+)
-- **Styling:** CSS3 (Variables, Responsive Design)
-- **Mobile:** Capacitor (Android Support)
-- **Testing:** Vitest, React Testing Library
+Generated bundle: `android/app/build/outputs/bundle/release/app-release.aab`
 
 ---
 
-## 🤝 Katkıda Bulunma
+## CI/CD & Store Release Documentation
 
-Pull request'ler kabul edilir. Büyük değişiklikler için önce tartışmak adına bir issue açınız.
-
----
-
-**Geliştirici:** FolioCraft Team
+- **GitHub Actions Workflows:**
+  - [Android Build & AAB](.github/workflows/android-build.yml) — runs tests, builds web bundle, syncs Capacitor Android, and produces a release AAB (signed automatically when `ANDROID_KEYSTORE_*` secrets are set).
+  - [iOS Build & TestFlight](.github/workflows/ios-build.yml) — runs tests, syncs Capacitor iOS (SwiftPM), verifies unsigned Xcode build, and archives/uploads a signed `.ipa` to TestFlight when Apple & App Store Connect secrets are configured.
+- **Release & Store Docs:**
+  - [Release Guide](docs/RELEASE_GUIDE.md)
+  - [Store Listing & Privacy Forms](docs/STORE_LISTING.md)

@@ -1,40 +1,79 @@
 import React from 'react';
-import { Printer, Trash2, LayoutGrid, FileCheck } from 'lucide-react';
+import { FileDown, Loader2, Trash2 } from 'lucide-react';
+import { useLanguage } from '../i18n/LanguageContext';
+import { getPageCount } from '../utils/pagination';
 
-export default function Controls({ layout, setLayout, onPrint, onClear, imageCount }) {
+export default function Controls({
+    layout,
+    setLayout,
+    onExportPdf,
+    onClear,
+    imageCount,
+    isExporting = false,
+}) {
+    const { t } = useLanguage();
+    const pageCount = getPageCount(imageCount, layout);
+
+    const imageSummary = imageCount === 1
+        ? t('imageCountSingle')
+        : t('imageCountPlural', { count: imageCount });
+    const pageSummary = pageCount === 1
+        ? t('pageCountSingle')
+        : t('pageCountPlural', { count: pageCount });
+
     return (
         <div className="toolbar">
             <div className="select-wrapper">
-                <label style={{
-                    display: 'block',
-                    marginBottom: '8px',
-                    fontSize: '0.85rem',
-                    fontWeight: '600',
-                    color: 'var(--text-muted)'
-                }}>
-                    Page Layout
+                <label htmlFor="layout-select" className="select-label">
+                    {t('pageLayout')}
                 </label>
-                <select value={layout} onChange={(e) => setLayout(parseInt(e.target.value))}>
-                    <option value={1}>1 Image per Page (Full)</option>
-                    <option value={2}>2 Images per Page (Half)</option>
-                    <option value={4}>4 Images per Page (Quarter)</option>
-                    <option value={6}>6 Images per Page (Compact)</option>
+                <select
+                    id="layout-select"
+                    value={layout}
+                    disabled={isExporting}
+                    onChange={(e) => setLayout(parseInt(e.target.value, 10))}
+                >
+                    <option value={1}>{t('layout1')}</option>
+                    <option value={2}>{t('layout2')}</option>
+                    <option value={4}>{t('layout4')}</option>
+                    <option value={6}>{t('layout6')}</option>
                 </select>
             </div>
 
-            <div style={{ flex: 1 }}></div>
-
             {imageCount > 0 && (
-                <div style={{ display: 'flex', gap: '10px', alignItems: 'flex-end' }}>
-                    <button className="btn btn-secondary" onClick={onClear} title="Clear All">
-                        <Trash2 size={18} />
-                        <span>Clear</span>
-                    </button>
+                <div className="toolbar-right">
+                    <div className="stats-pill" aria-live="polite">
+                        <span>{imageSummary}</span>
+                        <span className="stats-dot">•</span>
+                        <span>{pageSummary}</span>
+                    </div>
 
-                    <button className="btn btn-primary" onClick={onPrint}>
-                        <Printer size={18} />
-                        <span>Save as PDF / Print</span>
-                    </button>
+                    <div className="toolbar-actions">
+                        <button
+                            type="button"
+                            className="btn btn-secondary"
+                            onClick={onClear}
+                            disabled={isExporting}
+                            title={t('clear')}
+                        >
+                            <Trash2 size={18} />
+                            <span>{t('clear')}</span>
+                        </button>
+
+                        <button
+                            type="button"
+                            className="btn btn-primary"
+                            onClick={onExportPdf}
+                            disabled={isExporting}
+                        >
+                            {isExporting ? (
+                                <Loader2 size={18} className="spin" />
+                            ) : (
+                                <FileDown size={18} />
+                            )}
+                            <span>{isExporting ? t('exportingPdf') : t('savePdf')}</span>
+                        </button>
+                    </div>
                 </div>
             )}
         </div>

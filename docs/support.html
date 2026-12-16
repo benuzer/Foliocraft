@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FolioCraft — Support</title>
+  <meta name="description" content="Official support and FAQ page for FolioCraft — Offline Photo to A4 PDF Builder." />
+  <style>
+    :root {
+      --primary: #4f46e5;
+      --accent: #7c3aed;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --soft: #eef2ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    .topbar {
+      background: linear-gradient(135deg, #4338ca 0%, var(--primary) 55%, var(--accent) 100%);
+      color: #ffffff;
+      padding: 32px 20px;
+    }
+    .topbar-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .topbar h1 { margin: 0 0 4px; font-size: clamp(1.5rem, 3vw, 1.95rem); }
+    .topbar p { margin: 0; opacity: 0.92; font-size: 0.94rem; }
+    .nav-group { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .nav-link {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+    .lang-toggle {
+      display: inline-flex;
+      gap: 4px;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 3px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+    }
+    .lang-toggle button {
+      border: none;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.9);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .lang-toggle button.active {
+      background: #ffffff;
+      color: var(--primary);
+    }
+    .container {
+      max-width: 860px;
+      margin: 28px auto 56px;
+      padding: 0 20px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+    }
+    h2 { margin: 0 0 14px; font-size: 1.35rem; }
+    h3 { margin: 18px 0 6px; font-size: 1.02rem; }
+    p { margin: 0 0 10px; color: var(--muted); font-size: 0.95rem; }
+    code {
+      background: var(--soft);
+      color: var(--primary);
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 0.92em;
+    }
+    .footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+      padding: 0 20px 36px;
+    }
+    [data-lang="tr"] { display: none; }
+    body.lang-tr [data-lang="en"] { display: none; }
+    body.lang-tr [data-lang="tr"] { display: block; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div>
+        <h1 data-lang="en">FolioCraft Support</h1>
+        <h1 data-lang="tr">FolioCraft Destek</h1>
+        <p><code>com.benuzer.foliocraft</code></p>
+      </div>
+      <div class="nav-group">
+        <a class="nav-link" href="./index.html" data-lang="en">Home</a>
+        <a class="nav-link" href="./privacy-policy.html" data-lang="en">Privacy Policy</a>
+        <a class="nav-link" href="./index.html#tr" data-lang="tr">Ana Sayfa</a>
+        <a class="nav-link" href="./privacy-policy.html#tr" data-lang="tr">Gizlilik Politikası</a>
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <button type="button" class="active" data-set-lang="en">EN</button>
+          <button type="button" data-set-lang="tr">TR</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- DEFAULT ENGLISH SUPPORT -->
+    <div data-lang="en">
+      <section class="card">
+        <h2>Contact Support</h2>
+        <p>Have a question, bug report, or feature suggestion? Email our team with your device model and OS version:</p>
+        <p><strong>Support Email:</strong> <code>SENIN_EPOSTA@ORNEK.COM</code></p>
+      </section>
+
+      <section class="card">
+        <h2>Frequently Asked Questions</h2>
+
+        <h3>How do I create an A4 PDF?</h3>
+        <p>Tap the upload area to select one or more images from your device, choose a page layout (1, 2, 4, or 6 images per A4 page), inspect the live preview, and tap <strong>Save / Share PDF</strong>.</p>
+
+        <h3>Does FolioCraft require an internet connection?</h3>
+        <p>No. FolioCraft works 100% offline on your device. Your photos and generated PDF files never leave your phone or tablet.</p>
+
+        <h3>Where is my exported PDF saved?</h3>
+        <p>On iOS and Android, tapping <strong>Save / Share PDF</strong> opens your device's native share sheet so you can save directly to Files/Downloads or share with any app. On desktop browsers, the PDF downloads directly to your Downloads folder.</p>
+      </section>
+    </div>
+
+    <!-- SECONDARY TURKISH SUPPORT -->
+    <div data-lang="tr">
+      <section class="card">
+        <h2>Destek İletişimi</h2>
+        <p>Sorularınız, hata bildirimleriniz veya önerileriniz için cihaz modeliniz ve işletim sistemi sürümünüzle birlikte bize yazabilirsiniz:</p>
+        <p><strong>Destek E-postası:</strong> <code>SENIN_EPOSTA@ORNEK.COM</code></p>
+      </section>
+
+      <section class="card">
+        <h2>Sıkça Sorulan Sorular</h2>
+
+        <h3>A4 PDF nasıl oluşturulur?</h3>
+        <p>Yükleme alanına dokunarak galerinizden bir veya birden fazla görsel seçin, sayfa düzenini belirleyin (sayfada 1, 2, 4 veya 6 görsel), canlı önizlemeyi kontrol edin ve <strong>PDF Kaydet / Paylaş</strong> butonuna dokunun.</p>
+
+        <h3>FolioCraft internet bağlantısı gerektiriyor mu?</h3>
+        <p>Hayır. FolioCraft tamamen çevrimdışı ve cihaz içinde çalışır. Fotoğraflarınız ve PDF dosyalarınız hiçbir sunucuya gönderilmez.</p>
+
+        <h3>Oluşturulan PDF nereye kaydedilir?</h3>
+        <p>iOS ve Android cihazlarda <strong>PDF Kaydet / Paylaş</strong> butonuna bastığınızda sistem paylaşım menüsü açılır; buradan Dosyalar/İndirilenler klasörüne kaydedebilir veya dilediğiniz uygulamada paylaşabilirsiniz.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    &copy; 2026 FolioCraft &bull; <a href="./privacy-policy.html">Privacy Policy</a>
+  </footer>
+
+  <script>
+    (function () {
+      const buttons = document.querySelectorAll('[data-set-lang]');
+      function setLang(lang) {
+        const isTr = lang === 'tr';
+        document.body.classList.toggle('lang-tr', isTr);
+        document.documentElement.lang = isTr ? 'tr' : 'en';
+        buttons.forEach((b) => b.classList.toggle('active', b.getAttribute('data-set-lang') === lang));
+      }
+      buttons.forEach((b) => b.addEventListener('click', () => setLang(b.getAttribute('data-set-lang'))));
+      if (window.location.hash === '#tr') setLang('tr');
+    })();
+  </script>
+</body>
+</html>

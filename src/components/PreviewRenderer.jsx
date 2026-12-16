@@ -1,37 +1,49 @@
 import React from 'react';
+import { X } from 'lucide-react';
+import { useLanguage } from '../i18n/LanguageContext';
+import { paginateImages } from '../utils/pagination';
 
-export default function PreviewRenderer({ images, layout }) {
+export default function PreviewRenderer({ images, layout, onRemoveImage }) {
+    const { t } = useLanguage();
+
     if (!images || images.length === 0) return null;
 
-    // Pagination Logic
-    const pages = [];
-    for (let i = 0; i < images.length; i += layout) {
-        pages.push(images.slice(i, i + layout));
-    }
+    const pages = paginateImages(images, layout);
 
     return (
         <div className="preview-area">
             {pages.map((pageImages, pageIndex) => (
                 <div key={pageIndex} className={`page layout-${layout}`}>
-                    {pageImages.map((imgSrc, imgIndex) => (
-                        <div key={`${pageIndex}-${imgIndex}`} className="img-container">
-                            <img src={imgSrc} alt={`img-${imgIndex}`} className="img-content" />
-                        </div>
-                    ))}
+                    {pageImages.map((imgSrc, imgIndex) => {
+                        const globalIndex = pageIndex * layout + imgIndex;
+                        return (
+                            <div key={`${pageIndex}-${imgIndex}`} className="img-container">
+                                <img
+                                    src={imgSrc}
+                                    alt={`img-${globalIndex + 1}`}
+                                    className="img-content"
+                                />
+                                {onRemoveImage && (
+                                    <button
+                                        type="button"
+                                        className="img-remove-btn"
+                                        onClick={() => onRemoveImage(globalIndex)}
+                                        aria-label={t('removeImage')}
+                                        title={t('removeImage')}
+                                    >
+                                        <X size={14} />
+                                    </button>
+                                )}
+                            </div>
+                        );
+                    })}
 
-                    {/* Fill empty slots if needed to maintain grid structure (optional but good for flex) */}
                     {Array.from({ length: layout - pageImages.length }).map((_, i) => (
                         <div key={`empty-${i}`} className="img-container empty" />
                     ))}
 
-                    <div style={{
-                        position: 'absolute',
-                        bottom: '5mm',
-                        right: '10mm',
-                        fontSize: '10px',
-                        color: '#ccc'
-                    }}>
-                        Page {pageIndex + 1}
+                    <div className="page-footer">
+                        {t('pageLabel')} {pageIndex + 1} / {pages.length}
                     </div>
                 </div>
             ))}

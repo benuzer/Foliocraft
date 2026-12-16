@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FolioCraft — Privacy Policy</title>
+  <meta name="description" content="FolioCraft Privacy Policy. 100% offline, on-device A4 PDF builder with zero data collection." />
+  <style>
+    :root {
+      --primary: #4f46e5;
+      --accent: #7c3aed;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --soft: #eef2ff;
+      --success-bg: #f0fdf4;
+      --success-text: #166534;
+      --success-border: #bbf7d0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    .topbar {
+      background: linear-gradient(135deg, #4338ca 0%, var(--primary) 55%, var(--accent) 100%);
+      color: #ffffff;
+      padding: 32px 20px;
+    }
+    .topbar-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .topbar h1 { margin: 0 0 4px; font-size: clamp(1.5rem, 3vw, 1.95rem); }
+    .topbar p { margin: 0; opacity: 0.92; font-size: 0.94rem; }
+    .nav-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .nav-link {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+    .lang-toggle {
+      display: inline-flex;
+      gap: 4px;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 3px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+    }
+    .lang-toggle button {
+      border: none;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.9);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .lang-toggle button.active {
+      background: #ffffff;
+      color: var(--primary);
+    }
+    .container {
+      max-width: 860px;
+      margin: 28px auto 56px;
+      padding: 0 20px;
+    }
+    .policy-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+    }
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .highlight {
+      background: var(--success-bg);
+      color: var(--success-text);
+      border: 1px solid var(--success-border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 24px;
+      font-weight: 500;
+    }
+    h2 { margin: 0; font-size: 1.45rem; color: var(--text); }
+    h3 { margin: 24px 0 8px; font-size: 1.06rem; color: var(--text); }
+    p, li { color: var(--muted); font-size: 0.96rem; }
+    ul { padding-left: 20px; }
+    li { margin-bottom: 6px; }
+    code {
+      background: var(--soft);
+      color: var(--primary);
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 0.92em;
+    }
+    .footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+      padding: 0 20px 36px;
+    }
+    [data-lang="tr"] { display: none; }
+    body.lang-tr [data-lang="en"] { display: none; }
+    body.lang-tr [data-lang="tr"] { display: block; }
+    @media (max-width: 600px) {
+      .policy-card { padding: 22px 18px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div>
+        <h1 data-lang="en">FolioCraft Privacy Policy</h1>
+        <h1 data-lang="tr">FolioCraft Gizlilik Politikası</h1>
+        <p><code>com.benuzer.foliocraft</code></p>
+      </div>
+      <div class="nav-group">
+        <a class="nav-link" href="./index.html" data-lang="en">Home</a>
+        <a class="nav-link" href="./support.html" data-lang="en">Support</a>
+        <a class="nav-link" href="./index.html#tr" data-lang="tr">Ana Sayfa</a>
+        <a class="nav-link" href="./support.html#tr" data-lang="tr">Destek</a>
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <button type="button" class="active" data-set-lang="en">EN</button>
+          <button type="button" data-set-lang="tr">TR</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- DEFAULT ENGLISH POLICY -->
+    <article id="en" class="policy-card" data-lang="en">
+      <div class="meta-row">
+        <h2>Privacy Policy</h2>
+        <span>Last Updated: December 16, 2026</span>
+      </div>
+
+      <div class="highlight">
+        <strong>Summary:</strong> FolioCraft works 100% offline and on-device. We do not collect, store, transmit, sell, or share any photos, PDF documents, or personal information.
+      </div>
+
+      <h3>1. On-Device Processing &amp; Zero Data Collection</h3>
+      <p>
+        FolioCraft (<code>com.benuzer.foliocraft</code>) is an offline utility that arranges images you select into standard A4 PDF documents.
+        All image reading, page layout, and PDF generation happen exclusively inside your device's local memory.
+        Your photos and generated PDF files are <strong>never</strong> uploaded to any external server, cloud storage, or third-party service by FolioCraft.
+      </p>
+
+      <h3>2. Information We Do Not Collect</h3>
+      <ul>
+        <li>No personal identifiers (name, email address, phone number, or account credentials).</li>
+        <li>No photos, media files, or generated PDF documents.</li>
+        <li>No usage analytics, crash telemetry, advertising IDs (IDFA / AAID), or behavioral tracking.</li>
+        <li>No location data, contacts, or background device identifiers.</li>
+      </ul>
+
+      <h3>3. Device Permissions &amp; Local Storage</h3>
+      <ul>
+        <li><strong>Photo Library &amp; Camera Access:</strong> Requested only when you tap to select photos from your library or capture a new photo for your PDF document. Images remain strictly in local memory during your session.</li>
+        <li><strong>Temporary Export Cache:</strong> When exporting a PDF on iOS or Android, FolioCraft writes the generated PDF to the app's private local cache solely so your operating system's native Share Sheet can save or share it to the destination you select.</li>
+        <li><strong>Language Preference:</strong> Your preferred interface language (English or Turkish) is stored locally on your device using standard local storage.</li>
+      </ul>
+
+      <h3>4. Third-Party Services</h3>
+      <p>
+        FolioCraft includes no third-party advertising networks, analytics SDKs, or external data processors. When you choose to share a PDF through your device's native Share Sheet (for example, to Files, Mail, WhatsApp, or Drive), that action is initiated directly by you and governed by the privacy policy of the destination app you choose.
+      </p>
+
+      <h3>5. Children's Privacy</h3>
+      <p>
+        Because FolioCraft does not collect any personal information from anyone, it does not knowingly collect personal data from children under 13 (or the applicable age in your jurisdiction).
+      </p>
+
+      <h3>6. Changes to This Policy</h3>
+      <p>
+        If we update this Privacy Policy in the future, the updated version will be published on this page with a revised date.
+      </p>
+
+      <h3>7. Contact Us</h3>
+      <p>
+        If you have any questions about this Privacy Policy, please contact us at:<br />
+        <strong>Email:</strong> <code>SENIN_EPOSTA@ORNEK.COM</code>
+      </p>
+    </article>
+
+    <!-- SECONDARY TURKISH POLICY -->
+    <article id="tr" class="policy-card" data-lang="tr">
+      <div class="meta-row">
+        <h2>Gizlilik Politikası</h2>
+        <span>Son Güncelleme: 16 Aralık 2026</span>
+      </div>
+
+      <div class="highlight">
+        <strong>Özet:</strong> FolioCraft tamamen cihaz içinde ve çevrimdışı (offline) çalışır. Hiçbir fotoğrafınızı, PDF belgenizi veya kişisel verinizi toplamaz, sunucuya göndermez veya üçüncü taraflarla paylaşmaz.
+      </div>
+
+      <h3>1. Cihaz İçi İşleme ve Sıfır Veri Toplama</h3>
+      <p>
+        FolioCraft (<code>com.benuzer.foliocraft</code>), seçtiğiniz görselleri standart A4 PDF belgelerine dönüştüren çevrimdışı bir araçtır.
+        Görsel okuma, sayfa düzenleme ve PDF oluşturma işlemlerinin tamamı yalnızca cihazınızın kendi belleğinde gerçekleşir.
+        Fotoğraflarınız ve oluşturduğunuz PDF dosyaları FolioCraft tarafından <strong>asla</strong> herhangi bir sunucuya gönderilmez veya üçüncü taraflarla paylaşılmaz.
+      </p>
+
+      <h3>2. Toplamadığımız Veriler</h3>
+      <ul>
+        <li>Kimlik veya hesap bilgisi (ad, e-posta, telefon numarası, kullanıcı hesabı) toplanmaz.</li>
+        <li>Fotoğraflarınız, medya dosyalarınız veya oluşturduğunuz PDF belgeleri toplanmaz.</li>
+        <li>Kullanım analitiği, reklam kimliği (IDFA / AAID) veya üçüncü taraf izleme SDK'ları kullanılmaz.</li>
+        <li>Konum, rehber veya arka plan cihaz verileri toplanmaz.</li>
+      </ul>
+
+      <h3>3. Cihaz İzinleri ve Yerel Depolama</h3>
+      <ul>
+        <li><strong>Fotoğraf Galerisi ve Kamera Erişimi:</strong> Yalnızca PDF belgenize eklemek üzere görsel seçtiğinizde veya yeni fotoğraf çektiğinizde talep edilir. Görseller yalnızca oturum boyunca yerel bellekte işlenir.</li>
+        <li><strong>Geçici Dışa Aktarma Önbelleği:</strong> iOS ve Android'de PDF dışa aktarırken oluşturulan PDF dosyası, yalnızca işletim sisteminin yerel Paylaş / Kaydet menüsünü açabilmek için uygulamanın özel önbelleğine geçici olarak yazılır.</li>
+        <li><strong>Dil Tercihi:</strong> Seçtiğiniz arayüz dili yalnızca cihaz içi yerel depolamada saklanır.</li>
+      </ul>
+
+      <h3>4. Üçüncü Taraf Hizmetler</h3>
+      <p>
+        FolioCraft içinde hiçbir reklam ağı, analitik servisi veya harici veri işleyici bulunmaz. Oluşturduğunuz PDF'i sistem paylaşım menüsü üzerinden başka bir uygulamaya aktardığınızda bu işlem doğrudan sizin talimatınızla gerçekleşir ve hedef uygulamanın gizlilik politikasına tabidir.
+      </p>
+
+      <h3>5. Çocukların Gizliliği</h3>
+      <p>
+        FolioCraft hiçbir kullanıcıdan kişisel veri toplamadığı için 13 yaş altındaki çocuklara ait herhangi bir kişisel veri de toplamaz.
+      </p>
+
+      <h3>6. Politika Güncellemeleri</h3>
+      <p>
+        Bu Gizlilik Politikası'nda değişiklik yapılması durumunda güncel metin, güncellenmiş tarih bilgisiyle birlikte bu sayfada yayımlanır.
+      </p>
+
+      <h3>7. İletişim</h3>
+      <p>
+        Gizlilik Politikası ile ilgili sorularınız için bize ulaşabilirsiniz:<br />
+        <strong>Destek E-postası:</strong> <code>SENIN_EPOSTA@ORNEK.COM</code>
+      </p>
+    </article>
+  </main>
+
+  <footer class="footer">
+    &copy; 2026 FolioCraft &bull; <a href="./support.html">Support</a>
+  </footer>
+
+  <script>
+    (function () {
+      const buttons = document.querySelectorAll('[data-set-lang]');
+      function setLang(lang) {
+        const isTr = lang === 'tr';
+        document.body.classList.toggle('lang-tr', isTr);
+        document.documentElement.lang = isTr ? 'tr' : 'en';
+        buttons.forEach((b) => b.classList.toggle('active', b.getAttribute('data-set-lang') === lang));
+      }
+      buttons.forEach((b) => b.addEventListener('click', () => setLang(b.getAttribute('data-set-lang'))));
+      if (window.location.hash === '#tr') setLang('tr');
+    })();
+  </script>
+</body>
+</html>

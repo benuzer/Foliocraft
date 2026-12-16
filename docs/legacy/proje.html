@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resimden PDF Oluşturucu (Akıllı A4)</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .controls {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+            text-align: center;
+            width: 100%;
+            max-width: 700px;
+        }
+
+        .drop-zone {
+            border: 3px dashed #007bff;
+            border-radius: 10px;
+            padding: 40px 20px;
+            background-color: #f8f9fa;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 20px;
+        }
+
+        .drop-zone:hover,
+        .drop-zone.dragover {
+            background-color: #e3f2fd;
+            border-color: #0056b3;
+        }
+
+        .drop-zone p {
+            margin: 0;
+            font-size: 1.1em;
+            color: #666;
+        }
+
+        .settings-bar {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        select,
+        button {
+            padding: 10px 15px;
+            border-radius: 6px;
+            border: 1px solid #ddd;
+            font-size: 14px;
+        }
+
+        .btn {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+
+        .btn:hover {
+            background-color: #0056b3;
+        }
+
+        .btn-print {
+            background-color: #28a745;
+            font-size: 1.1em;
+            padding: 12px 30px;
+        }
+
+        .btn-print:hover {
+            background-color: #218838;
+        }
+
+        /* A4 Kağıt Yapısı */
+        .page {
+            width: 210mm;
+            height: 296mm;
+            /* A4 boyutu */
+            background: white;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.15);
+            margin-bottom: 30px;
+            padding: 15mm;
+            box-sizing: border-box;
+            display: flex;
+            flex-wrap: wrap;
+            align-content: flex-start;
+            justify-content: center;
+            /* Ortala */
+            gap: 5mm;
+            page-break-after: always;
+            position: relative;
+        }
+
+        .image-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px dashed #ddd;
+            /* Kesme kılavuzu */
+            box-sizing: border-box;
+            padding: 5px;
+            position: relative;
+        }
+
+        .image-wrapper img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            display: block;
+        }
+
+        /* Düzen seçenekleri için sınıflar */
+        /* 1 Resim: Tam sayfa */
+        .layout-1 .image-wrapper {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* 2 Resim: Alt alta, büyük */
+        .layout-2 .image-wrapper {
+            width: 100%;
+            height: 48%;
+            /* Boşluklar hariç yarım sayfa */
+        }
+
+        /* 4 Resim: 2x2 */
+        .layout-4 .image-wrapper {
+            width: 48%;
+            height: 48%;
+        }
+
+        /* 6 Resim: 2x3 */
+        .layout-6 .image-wrapper {
+            width: 48%;
+            height: 32%;
+        }
+
+        .loading {
+            display: none;
+            color: #007bff;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        @media print {
+            body {
+                background: none;
+                padding: 0;
+            }
+
+            .controls {
+                display: none;
+            }
+
+            .page {
+                box-shadow: none;
+                margin: 0;
+                border: none;
+            }
+
+            .image-wrapper {
+                border: 1px dashed #bbb;
+                /* Yazıcıda kesme çizgisi gri olsun */
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="controls">
+        <h2>Ödev Hazırlayıcı</h2>
+        <p>Resimleri aşağıya sürükle, düzeni seç ve yazdır!</p>
+
+        <div class="drop-zone" id="dropZone" onclick="document.getElementById('fileInput').click()">
+            <p>📂 Resimleri buraya sürükleyin veya tıklayıp seçin</p>
+            <input type="file" id="fileInput" multiple accept="image/*" style="display: none;"
+                onchange="handleFiles(this.files)">
+        </div>
+
+        <div class="settings-bar" id="settingsBar" style="display:none;">
+            <div>
+                <label for="layoutSelect">Sayfa Düzeni:</label>
+                <select id="layoutSelect" onchange="renderPages()">
+                    <option value="1">Sayfada 1 Resim (Dev)</option>
+                    <option value="2" selected>Sayfada 2 Resim (Büyük - Ödev için ideal)</option>
+                    <option value="4">Sayfada 4 Resim (Orta)</option>
+                    <option value="6">Sayfada 6 Resim (Küçük)</option>
+                </select>
+            </div>
+            <button class="btn btn-print" onclick="window.print()">🖨️ PDF Kaydet / Yazdır</button>
+        </div>
+
+        <div id="loading" class="loading">Resimler hazırlanıyor...</div>
+    </div>
+
+    <div id="previewArea"></div>
+
+    <script>
+        let uploadedImages = []; // Yüklenen resimlerin verilerini tutar
+
+        // Sürükle-Bırak Olayları
+        const dropZone = document.getElementById('dropZone');
+
+        ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+            dropZone.addEventListener(eventName, preventDefaults, false);
+        });
+
+        function preventDefaults(e) {
+            e.preventDefault();
+            e.stopPropagation();
+        }
+
+        ['dragenter', 'dragover'].forEach(eventName => {
+            dropZone.addEventListener(eventName, () => dropZone.classList.add('dragover'), false);
+        });
+
+        ['dragleave', 'drop'].forEach(eventName => {
+            dropZone.addEventListener(eventName, () => dropZone.classList.remove('dragover'), false);
+        });
+
+        dropZone.addEventListener('drop', handleDrop, false);
+
+        function handleDrop(e) {
+            const dt = e.dataTransfer;
+            const files = dt.files;
+            handleFiles(files);
+        }
+
+        function handleFiles(files) {
+            if (!files.length) return;
+
+            document.getElementById('loading').style.display = 'block';
+
+            // Dosyaları okuma işlemi
+            const promises = Array.from(files).map(file => {
+                return new Promise((resolve) => {
+                    const reader = new FileReader();
+                    reader.onload = (e) => resolve(e.target.result);
+                    reader.readAsDataURL(file);
+                });
+            });
+
+            Promise.all(promises).then(images => {
+                uploadedImages = images; // Resimleri hafızaya al
+                document.getElementById('loading').style.display = 'none';
+                document.getElementById('settingsBar').style.display = 'flex';
+                renderPages(); // Sayfaları oluştur
+            });
+        }
+
+        function renderPages() {
+            const previewArea = document.getElementById('previewArea');
+            const layout = parseInt(document.getElementById('layoutSelect').value);
+
+            previewArea.innerHTML = ''; // Temizle
+
+            let itemsPerPage = layout;
+            let currentPage = createPage(layout);
+            let countInPage = 0;
+
+            uploadedImages.forEach(imgSrc => {
+                if (countInPage >= itemsPerPage) {
+                    currentPage = createPage(layout);
+                    countInPage = 0;
+                }
+
+                const wrapper = document.createElement('div');
+                wrapper.className = 'image-wrapper';
+
+                const img = document.createElement('img');
+                img.src = imgSrc;
+
+                wrapper.appendChild(img);
+                currentPage.appendChild(wrapper);
+                countInPage++;
+            });
+        }
+
+        function createPage(layoutVal) {
+            const page = document.createElement('div');
+            page.className = `page layout-${layoutVal}`;
+            document.getElementById('previewArea').appendChild(page);
+            return page;
+        }
+    </script>
+</body>
+
+</html>

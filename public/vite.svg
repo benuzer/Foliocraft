@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 1024 1024">
+      <defs>
+        <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#4338ca" />
+          <stop offset="52%" stop-color="#4f46e5" />
+          <stop offset="100%" stop-color="#7c3aed" />
+        </linearGradient>
+        <radialGradient id="glow" cx="25%" cy="20%" r="70%">
+          <stop offset="0%" stop-color="#ffffff" stop-opacity="0.14" />
+          <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+        </radialGradient>
+        <clipPath id="r"><rect width="512" height="512" rx="113" /></clipPath>
+      </defs>
+      <g clip-path="url(#r)">
+        <rect width="1024" height="1024" fill="url(#bg)" />
+        <rect width="1024" height="1024" fill="url(#glow)" />
+        
+    <g transform="translate(502, 512) scale(0.92) translate(-512, -512)">
+      <!-- Subtle back page for folio depth -->
+      <rect x="296" y="196" width="448" height="608" rx="48" fill="#ffffff" fill-opacity="0.22" transform="rotate(-5 512 512)" />
+
+      <!-- Main A4 Folio Page with folded top-right corner -->
+      <path d="
+        M 320 184
+        H 586
+        L 724 322
+        V 792
+        A 48 48 0 0 1 676 840
+        H 320
+        A 48 48 0 0 1 272 792
+        V 232
+        A 48 48 0 0 1 320 184
+        Z
+      " fill="#ffffff" />
+
+      <!-- Folded corner triangle -->
+      <path d="
+        M 586 184
+        V 286
+        A 36 36 0 0 0 622 322
+        H 724
+        Z
+      " fill="#c7d2fe" />
+
+      <!-- Minimalist 2x2 image layout grid inside the A4 page -->
+      <rect x="336" y="378" width="146" height="176" rx="22" fill="#4f46e5" />
+      <rect x="514" y="378" width="146" height="176" rx="22" fill="#6366f1" />
+      <rect x="336" y="586" width="146" height="176" rx="22" fill="#7c3aed" />
+      <rect x="514" y="586" width="146" height="176" rx="22" fill="#4f46e5" fill-opacity="0.22" />
+
+      <!-- Subtle gallery horizon accent on top-left tile -->
+      <circle cx="384" cy="434" r="18" fill="#ffffff" fill-opacity="0.92" />
+      <path d="M 352 526 L 396 472 L 426 504 L 448 482 L 466 526 Z" fill="#ffffff" fill-opacity="0.88" />
+
+      <!-- Minimalist lines on bottom-right tile suggesting PDF document structure -->
+      <rect x="540" y="628" width="94" height="16" rx="8" fill="#4f46e5" />
+      <rect x="540" y="662" width="72" height="16" rx="8" fill="#6366f1" />
+      <rect x="540" y="696" width="84" height="16" rx="8" fill="#8b5cf6" />
+    </g>
+    
+      </g>
+    </svg>
