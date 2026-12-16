@@ -117,7 +117,7 @@ Thank you for reviewing FolioCraft.
   4. Tap "Save / Share PDF" to generate a multi-page A4 PDF and open the native iOS Share Sheet (e.g., Save to Files).
   5. Optionally tap the EN / TR button in the top-right header to verify bilingual localization.
 
-Contact: SENIN_EPOSTA@ORNEK.COM
+Contact: benebuben@gmail.com
 ```
 
 ---

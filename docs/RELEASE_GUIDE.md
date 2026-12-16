@@ -4,8 +4,8 @@ Bu rehber, **FolioCraft** (`com.benuzer.foliocraft`, v`1.0.0`) projesinin Google
 
 ---
 
-## Ön Hazırlık: Destek E-postasını Güncelle
-GitHub Pages'ı yayına almadan önce aşağıdaki dosyalardaki `SENIN_EPOSTA@ORNEK.COM` yer tutucusunu gerçek destek e-posta adresinle değiştir:
+## Ön Hazırlık: Destek E-postasını Doğrula
+GitHub Pages'ı yayına almadan önce aşağıdaki dosyalarda destek e-postasının `benebuben@gmail.com` olduğunu doğrula. Adres değişirse bu dosyalardaki adresi de güncelle:
 - `docs/index.html`
 - `docs/privacy-policy.html`
 - `docs/support.html`
