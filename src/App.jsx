@@ -8,6 +8,27 @@ import { useLanguage } from './i18n/LanguageContext';
 import { exportImagesAsPdf } from './services/nativeExport';
 import { initializeNativeShell } from './services/nativeInit';
 
+const MAX_FILE_SIZE_BYTES = 25 * 1024 * 1024; // 25 MB per image
+const MAX_IMAGES = 60;
+const BLOCKED_IMAGE_TYPES = new Set(['image/svg+xml']);
+
+function isAllowedRasterImage(file) {
+    if (!file || !file.type || !file.type.startsWith('image/')) {
+        return false;
+    }
+    const normalizedType = file.type.toLowerCase().trim();
+    if (BLOCKED_IMAGE_TYPES.has(normalizedType)) {
+        return false;
+    }
+    if (typeof file.name === 'string' && file.name.toLowerCase().endsWith('.svg')) {
+        return false;
+    }
+    if (typeof file.size === 'number' && file.size > MAX_FILE_SIZE_BYTES) {
+        return false;
+    }
+    return true;
+}
+
 function App() {
     const { t } = useLanguage();
     const [images, setImages] = useState([]);
@@ -44,16 +65,23 @@ function App() {
         setLoading(true);
         const newImages = [];
         let skippedInvalid = false;
+        let hitImageLimit = false;
 
+        const remainingSlots = Math.max(0, MAX_IMAGES - images.length);
         const files = Array.from(fileList);
 
         for (const file of files) {
-            if (file.type && file.type.startsWith('image/')) {
+            if (newImages.length >= remainingSlots) {
+                hitImageLimit = true;
+                break;
+            }
+            if (isAllowedRasterImage(file)) {
                 try {
                     const result = await readFileAsDataURL(file);
                     newImages.push(result);
                 } catch (error) {
-                    console.error('Error reading file:', file.name, error);
+                    console.error('Error reading file:', error);
+                    skippedInvalid = true;
                 }
             } else {
                 skippedInvalid = true;
@@ -64,7 +92,9 @@ function App() {
             setImages((prev) => [...prev, ...newImages]);
         }
 
-        if (skippedInvalid) {
+        if (hitImageLimit) {
+            showToast('info', t('maxImagesNotice', { max: MAX_IMAGES }));
+        } else if (skippedInvalid) {
             showToast('info', t('invalidFileNotice'));
         }
 

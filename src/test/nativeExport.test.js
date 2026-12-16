@@ -34,7 +34,7 @@ vi.mock('../utils/pdfGenerator', () => ({
     generatePdfDocument: mocks.generatePdfDocument,
 }));
 
-import { exportImagesAsPdf } from '../services/nativeExport';
+import { exportImagesAsPdf, sanitizeExportFilename } from '../services/nativeExport';
 
 describe('Native & Web PDF Export Service', () => {
     beforeEach(() => {
@@ -80,13 +80,13 @@ describe('Native & Web PDF Export Service', () => {
         });
 
         expect(mocks.writeFile).toHaveBeenCalledWith({
-            path: 'FolioCraft-20261216-120000.pdf',
+            path: 'exports/FolioCraft-20261216-120000.pdf',
             data: 'JVBERi0xLjQK',
             directory: 'CACHE',
             recursive: true,
         });
         expect(mocks.getUri).toHaveBeenCalledWith({
-            path: 'FolioCraft-20261216-120000.pdf',
+            path: 'exports/FolioCraft-20261216-120000.pdf',
             directory: 'CACHE',
         });
         expect(mocks.share).toHaveBeenCalledWith({
@@ -117,5 +117,12 @@ describe('Native & Web PDF Export Service', () => {
             pageCount: 2,
             cancelled: true,
         });
+    });
+
+    it('sanitizes filenames against path traversal and unsafe characters', () => {
+        expect(sanitizeExportFilename('../../evil/secret.pdf')).toBe('secret.pdf');
+        expect(sanitizeExportFilename('C:\\Windows\\..\\report <1>.pdf')).toBe('report__1_.pdf');
+        expect(sanitizeExportFilename('...')).toBe('FolioCraft-document.pdf');
+        expect(sanitizeExportFilename('FolioCraft-20261216-120000.pdf')).toBe('FolioCraft-20261216-120000.pdf');
     });
 });
