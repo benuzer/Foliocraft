@@ -1,7 +1,6 @@
 import { Capacitor } from '@capacitor/core';
 import { Directory, Filesystem } from '@capacitor/filesystem';
 import { Share } from '@capacitor/share';
-import { generatePdfDocument } from '../utils/pdfGenerator';
 
 function extractBase64FromDataUri(dataUri) {
     const commaIndex = dataUri.indexOf(',');
@@ -26,6 +25,7 @@ export async function exportImagesAsPdf(images, layout, options = {}) {
         shareDialogTitle = 'Save or Share PDF',
     } = options;
 
+    const { generatePdfDocument } = await import('../utils/pdfGenerator');
     const { doc, filename, pageCount } = await generatePdfDocument(images, layout, {
         pageLabel,
     });

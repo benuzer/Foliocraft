@@ -6,7 +6,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/React-18.2-61DAFB?logo=react&logoColor=white" alt="React" />
-  <img src="https://img.shields.io/badge/Vite-4.5-646CFF?logo=vite&logoColor=white" alt="Vite" />
+  <img src="https://img.shields.io/badge/Vite-6.4-646CFF?logo=vite&logoColor=white" alt="Vite" />
   <img src="https://img.shields.io/badge/Capacitor-8.7-119EFF?logo=capacitor&logoColor=white" alt="Capacitor" />
   <img src="https://img.shields.io/badge/Android-Play_Store_Ready-3DDC84?logo=android&logoColor=white" alt="Android" />
   <img src="https://img.shields.io/badge/iOS-SwiftPM_Ready-000000?logo=apple&logoColor=white" alt="iOS" />
@@ -50,7 +50,7 @@
 
 | Layer | Technology |
 | --- | --- |
-| Frontend | React 18, Vite 4, Lucide Icons |
+| Frontend | React 18, Vite 6, Lucide Icons |
 | PDF Engine | `jsPDF` (on-device A4 layout & canvas normalization) |
 | Native Runtime | Capacitor 8 (`@capacitor/android`, `@capacitor/ios` via SwiftPM) |
 | Native Plugins | `@capacitor/filesystem`, `@capacitor/share`, `@capacitor/status-bar`, `@capacitor/splash-screen` |
@@ -90,7 +90,7 @@ Foliocraft/
 ## Local Development
 
 ### Prerequisites
-- **Node.js** 20+
+- **Node.js** 22+
 - **Android Builds:** JDK 21 (e.g., Android Studio JBR) & Android SDK (API 36)
 - **iOS Builds:** macOS with Xcode 16+ (or use the included GitHub Actions `macos-latest` workflow)
 
