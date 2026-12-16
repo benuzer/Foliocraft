@@ -1,15 +1,37 @@
-# FolioCraft — Offline Photo to A4 PDF Builder
+<p align="center">
+  <img src="assets/icon.png" alt="FolioCraft App Icon" width="96" />
+</p>
 
-![React](https://img.shields.io/badge/React-18.2-61DAFB?logo=react&logoColor=white)
-![Vite](https://img.shields.io/badge/Vite-4.5-646CFF?logo=vite&logoColor=white)
-![Capacitor](https://img.shields.io/badge/Capacitor-8.7-119EFF?logo=capacitor&logoColor=white)
-![Android](https://img.shields.io/badge/Android-Play_Store_Ready-3DDC84?logo=android&logoColor=white)
-![iOS](https://img.shields.io/badge/iOS-SwiftPM_Ready-000000?logo=apple&logoColor=white)
+<h1 align="center">FolioCraft — Offline Photo to A4 PDF Builder</h1>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/React-18.2-61DAFB?logo=react&logoColor=white" alt="React" />
+  <img src="https://img.shields.io/badge/Vite-4.5-646CFF?logo=vite&logoColor=white" alt="Vite" />
+  <img src="https://img.shields.io/badge/Capacitor-8.7-119EFF?logo=capacitor&logoColor=white" alt="Capacitor" />
+  <img src="https://img.shields.io/badge/Android-Play_Store_Ready-3DDC84?logo=android&logoColor=white" alt="Android" />
+  <img src="https://img.shields.io/badge/iOS-SwiftPM_Ready-000000?logo=apple&logoColor=white" alt="iOS" />
+</p>
 
 **FolioCraft** (`com.benuzer.foliocraft`) is a fast, 100% offline, privacy-first mobile and web application that arranges photos into clean, print-ready A4 PDF documents directly on your device.
 
 - **Privacy Policy:** https://benuzer.github.io/Foliocraft/privacy-policy.html
 - **Support & FAQ:** https://benuzer.github.io/Foliocraft/support.html
+
+---
+
+## Screenshots
+
+### Mobile Experience (iOS & Android)
+
+| Home & Upload | Live A4 Grid Preview & Export |
+| :---: | :---: |
+| <img src="docs/screenshots/mobile-home.png" alt="FolioCraft Mobile Home" width="300" /> | <img src="docs/screenshots/mobile-preview.png" alt="FolioCraft Mobile A4 Preview" width="300" /> |
+
+### Desktop & Tablet View
+
+<p align="center">
+  <img src="docs/screenshots/desktop-preview.png" alt="FolioCraft Desktop A4 4-Image Grid Preview" width="760" />
+</p>
 
 ---
 
